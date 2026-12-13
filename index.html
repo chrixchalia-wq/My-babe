@@ -43,4 +43,134 @@ h2{font-weight:600;font-size:1.7rem;text-align:center;margin-bottom:12px}
 .arch img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block}
 .hero h1{font-size:clamp(2.4rem,11vw,3.6rem);font-weight:400;font-style:italic;line-height:1.1}
 .hero p{font-family:var(--hand);font-size:1.7rem;color:var(--rose);margin-top:8px}
-.down{display:inline-block;margin-top:28px;color:v
+.down{display:inline-block;margin-top:28px;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--rose);padding-bottom:2px}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+
+/* letter */
+.envelope{
+  display:block;width:100%;max-width:360px;margin:0 auto;
+  background:var(--apricot);color:#fff;border:0;border-radius:18px;
+  padding:48px 24px;font:inherit;font-size:1.15rem;cursor:pointer;
+  box-shadow:0 12px 28px rgba(233,160,124,.4);
+  transition:transform .2s;
+}
+.envelope:hover{transform:translateY(-2px)}
+.envelope:focus-visible,.reason:focus-visible,.down:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+.paper{
+  display:none;background:#fffdfb;border-radius:20px;padding:36px 28px;
+  box-shadow:0 14px 34px rgba(90,59,67,.12);
+  font-family:var(--hand);font-size:1.7rem;line-height:1.55;
+}
+.paper.open{display:block;animation:rise .9s ease both}
+.paper p+p{margin-top:14px}
+.paper .sign{text-align:right;color:var(--rose)}
+
+/* gallery */
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.gallery figure{border-radius:20px;overflow:hidden;background:#fff;padding:8px 8px 14px;box-shadow:0 10px 24px rgba(90,59,67,.12)}
+.gallery figure:nth-child(odd){transform:rotate(-1.5deg)}
+.gallery figure:nth-child(even){transform:rotate(1.5deg)}
+.gallery img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:14px;display:block}
+.gallery figcaption{font-family:var(--hand);font-size:1.4rem;text-align:center;margin-top:8px}
+
+/* reasons */
+.reasons{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.reason{
+  min-height:120px;border:0;border-radius:18px;padding:16px;cursor:pointer;
+  font:inherit;font-size:1rem;color:var(--ink);background:#fff;
+  box-shadow:0 8px 20px rgba(90,59,67,.1);
+  display:flex;align-items:center;justify-content:center;text-align:center;
+  transition:background .3s,transform .2s;
+}
+.reason .heart{font-size:2rem;color:var(--rose)}
+.reason.on{background:var(--rose);color:#fff;font-size:.98rem}
+.reason.on .heart{display:none}
+.reason .txt{display:none}
+.reason.on .txt{display:block}
+
+footer{text-align:center;padding:48px 24px 72px;font-family:var(--hand);font-size:2rem;color:var(--rose)}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .arch{opacity:1}
+}
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="arch"><img src="photo1.jpg" alt="Aysh smiling in the golden light"></div>
+  <h1>For Aysh</h1>
+  <p>I made this just for you</p>
+  <a class="down" href="#letter">Start here</a>
+</section>
+
+<section id="letter">
+  <h2>A letter for you</h2>
+  <p class="sub">Tap to open</p>
+  <button class="envelope" id="env" aria-expanded="false" aria-controls="paper">Open your letter</button>
+  <div class="paper" id="paper">
+    <p>Hey Aysh,</p>
+    <p>You're the most beautiful girl I have ever seen. You're caring, you're sweet, and thank you for being with me. I really appreciate it.</p>
+    <p>You make me smile for no reason, and even when things are tough, you help me. Thank you so much.</p>
+    <p>I love you so much, mommy.</p>
+    <p class="sign">Yours always</p>
+  </div>
+</section>
+
+<section>
+  <h2>Us, in pictures</h2>
+  <p class="sub">My favorite view</p>
+  <div class="gallery">
+    <figure>
+      <img src="photo1.jpg" alt="Aysh smiling in the golden light">
+      <figcaption>My favorite smile</figcaption>
+    </figure>
+    <!-- To add more photos: upload them to GitHub, then copy the figure block above and change the file name and caption. -->
+  </div>
+</section>
+
+<section>
+  <h2>10 reasons I love you</h2>
+  <p class="sub">Tap each heart</p>
+  <div class="reasons" id="reasons"></div>
+</section>
+
+<footer>I love you, Aysh</footer>
+
+<script>
+var env=document.getElementById('env'),paper=document.getElementById('paper');
+env.addEventListener('click',function(){
+  paper.classList.add('open');
+  env.style.display='none';
+  env.setAttribute('aria-expanded','true');
+});
+
+var reasons=[
+  "You're the most beautiful girl I've ever seen.",
+  "You care about me in ways you don't even notice.",
+  "You're sweet, and it shows in the smallest things.",
+  "You make me smile for no reason at all.",
+  "You help me when things get tough.",
+  "Being with you feels like home.",
+  "Your smile can change my whole day.",
+  "You make ordinary days feel special.",
+  "I'm grateful for you every single day.",
+  "I love you so much, and that's the biggest reason."
+];
+var box=document.getElementById('reasons');
+reasons.forEach(function(t){
+  var b=document.createElement('button');
+  b.className='reason';
+  b.setAttribute('aria-pressed','false');
+  b.innerHTML='<span class="heart" aria-hidden="true">&#10084;</span><span class="txt"></span>';
+  b.querySelector('.txt').textContent=t;
+  b.addEventListener('click',function(){
+    var on=b.classList.toggle('on');
+    b.setAttribute('aria-pressed',on);
+  });
+  box.appendChild(b);
+});
+</script>
+</body>
+</html>
